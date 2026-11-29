@@ -37,7 +37,7 @@ Refactor my styles to modern CSS, staying within Baseline Widely Available.
 Build a pricing table for the plans page and make it responsive.`;
 ---
 
-<section class="get-started">
+<section class="get-started" id="get-started">
   <h2>Get started</h2>
   <div>
     <form>
@@ -45,26 +45,20 @@ Build a pricing table for the plans page and make it responsive.`;
         Install the <a href="/skill">skill</a>:
       </label>
       <copy-clipboard>
-        <input
+        <textarea
           id="skill-command"
-          type="text"
-          value="npx skills add moderncss/skills"
+          rows="1"
           readonly
-        />
+          aria-describedby="skill-command-description"
+          >npx skills add moderncss/skills</textarea
+        >
       </copy-clipboard>
-      <label for="config-command">
-        And the <a href="https://www.npmx.dev/package/stylelint-config-modern"
-          >Stylelint config</a
-        >:
-      </label>
-      <copy-clipboard>
-        <input
-          id="config-command"
-          type="text"
-          value="npm i -D stylelint-config-modern"
-          readonly
-        />
-      </copy-clipboard>
+      <p id="skill-command-description">
+        Pair it with the <a
+          href="https://developer.chrome.com/docs/modern-web-guidance"
+          >Modern Web Guidance</a
+        > skill.
+      </p>
       <label for="example-prompt">Then prompt your agent:</label>
       <prompt-cycler>
         <copy-clipboard>
@@ -74,36 +68,41 @@ Build a pricing table for the plans page and make it responsive.`;
     </form>
     <div>
       <code-comparison>
-        <div slot="before">
-          <Code
-            code={before}
-            lang="css"
-            themes={{ light: "one-light", dark: "min-dark" }}
-            defaultColor="light-dark()"
-          />
-        </div>
-        <div slot="after">
+        <figure slot="start">
+          <figcaption>
+            With the skill
+            <InfoPopover id="info-code" label="About this code">
+              <p>
+                This code applies the rules on <a
+                  href="/skill#organizing-styles-layer">layers</a
+                >, <a href="/skill#encapsulating-styles-scope">scope</a>, <a
+                  href="/skill#nesting-rules-and-at-rules-">nesting</a
+                >, <a
+                  href="/skill#relative-color-functions-oklchfrom-----color-mix-"
+                  >relative colors</a
+                >, and <a href="/skill#fluid-spacing-cqi">container units</a>.
+              </p>
+            </InfoPopover>
+          </figcaption>
           <Code
             code={withRulesCode}
             lang="css"
             themes={{ light: "one-light", dark: "min-dark" }}
             defaultColor="light-dark()"
           />
-        </div>
+        </figure>
+        <figure slot="end">
+          <figcaption>Without the skill</figcaption>
+          <Code
+            code={before}
+            lang="css"
+            themes={{ light: "one-light", dark: "min-dark" }}
+            defaultColor="light-dark()"
+          />
+        </figure>
       </code-comparison>
-      <InfoPopover id="info-code" label="About this comparison">
-        <p>
-          <a href="/skill#organizing-styles-layer">Layers</a>, <a
-            href="/skill#encapsulating-styles-scope">scope</a
-          >, <a href="/skill#nesting-rules-and-at-rules-">nesting</a>, <a
-            href="/skill#relative-color-functions-oklchfrom-----color-mix-"
-            >relative colors</a
-          >, and
-          <a href="/skill#fluid-spacing-cqi">container units</a> afterwards.
-        </p>
-      </InfoPopover>
       <p>
-        <small> Before & after with Claude Opus 5.5.</small>
+        <small>Claude Opus 5.5, with and without the skill.</small>
       </p>
     </div>
   </div>

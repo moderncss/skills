@@ -6,7 +6,7 @@ export default defineConfig({
     shikiConfig: {
       themes: {
         light: "one-light",
-        dark: "github-dark-default",
+        dark: "min-dark",
       },
       defaultColor: "light-dark()",
     },

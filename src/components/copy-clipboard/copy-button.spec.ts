@@ -27,4 +27,60 @@ test.describe("copy button", () => {
     await expect(copySpan).toHaveAttribute("aria-hidden", "true");
     await expect(copiedSpan).toHaveAttribute("aria-hidden", "false");
   });
+
+  test("changes the label back to Copy after the feedback", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+
+    const copyClipboard = page.locator("copy-clipboard").first();
+
+    await copyClipboard.getByRole("button", { name: "Copy", exact: true }).click();
+    await expect(copyClipboard.getByRole("button", { name: "Copied" })).toBeVisible();
+    await expect(copyClipboard.getByRole("status")).toHaveText("Copied");
+
+    await expect(copyClipboard.getByRole("button", { name: "Copy", exact: true })).toBeVisible();
+    await expect(copyClipboard.getByRole("status")).toBeEmpty();
+  });
+
+  test("changes the label back to Copy when the prompt changes", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+
+    const promptCycler = page.locator("prompt-cycler");
+
+    await promptCycler.getByRole("button", { name: "Copy", exact: true }).click();
+    await expect(promptCycler.getByRole("button", { name: "Copied" })).toBeVisible();
+
+    await promptCycler.getByRole("button", { name: "Next prompt" }).click();
+    await expect(promptCycler.getByRole("button", { name: "Copy", exact: true })).toBeVisible({
+      timeout: 1_000,
+    });
+  });
+
+  test("copies the whole prompt while it is being typed", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await page.goto("/");
+
+    const promptCycler = page.locator("prompt-cycler");
+
+    await promptCycler.getByRole("button", { name: "Previous prompt" }).click();
+    await promptCycler.getByRole("button", { name: "Copy", exact: true }).click();
+    await expect(promptCycler.getByRole("button", { name: "Copied" })).toBeVisible();
+
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(/responsive\.$/);
+  });
+
+  test("shows Copy failed when the clipboard rejects the write", async ({ page }) => {
+    await page.addInitScript(() => {
+      navigator.clipboard.writeText = () =>
+        Promise.reject(new DOMException("Write permission denied.", "NotAllowedError"));
+    });
+    await page.goto("/");
+
+    const copyClipboard = page.locator("copy-clipboard").first();
+
+    await copyClipboard.getByRole("button", { name: "Copy", exact: true }).click();
+    await expect(copyClipboard.getByRole("button", { name: "Copy failed" })).toBeVisible();
+    await expect(copyClipboard.getByRole("status")).toHaveText("Copy failed");
+  });
 });

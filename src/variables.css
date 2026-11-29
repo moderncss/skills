@@ -58,7 +58,7 @@
 
   /* Primitives */
 
-  /* @link /* @link https://utopia.fyi/space/calculator?c=320,14,1.125,1240,18,1.25,6,1,&s=0.75,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
+  /* @link https://utopia.fyi/space/calculator?c=320,14,1.125,1240,18,1.25,6,1,&s=0.75,1.5|2|3|4|6,s-l&g=s,l,xl,12 */
   --length-4xs: clamp(0.125rem, 0.1143rem + 0.0543cqi, 0.1563rem);
   --length-3xs: clamp(0.25rem, 0.2283rem + 0.1087cqi, 0.3125rem);
   --length-2xs: clamp(0.4375rem, 0.394rem + 0.2174cqi, 0.5625rem);

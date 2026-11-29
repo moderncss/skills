@@ -6,37 +6,52 @@ sheet.replaceSync(css`
     @scope (code-comparison) {
       :scope {
         display: block grid;
+        gap: 0;
+        grid-template-rows: auto 1fr;
         position: relative;
+
+        > div {
+          grid-area: 2 / 1;
+          inline-size: 0;
+          margin-inline-start: var(--code-comparison-position, 70%);
+          z-index: 2;
+        }
+
+        > button {
+          align-items: center;
+          cursor: col-resize;
+          display: block flex;
+          grid-area: 2 / 1;
+          justify-content: center;
+          margin-inline-start: calc(var(--code-comparison-position, 70%) - var(--length-l) / 2);
+          place-self: center start;
+          touch-action: none;
+          z-index: 3;
+        }
       }
 
-      [slot="before"],
-      [slot="after"] {
+      [slot="start"],
+      [slot="end"] {
         display: block grid;
-        grid-area: 1 / 1;
+        grid-area: 1 / 1 / span 2;
+        grid-template-rows: subgrid;
       }
 
-      [slot="after"] {
-        clip-path: inset(0 0 0 var(--code-comparison-position, 50%));
-      }
+      [slot="end"] {
+        pointer-events: none;
 
-      div:nth-of-type(2) {
-        grid-area: 1 / 1;
-        inline-size: 0;
-        inset-inline-start: var(--code-comparison-position, 50%);
-        position: relative;
-        z-index: 2;
-      }
+        figcaption,
+        pre {
+          pointer-events: auto;
+        }
 
-      button {
-        align-items: center;
-        cursor: col-resize;
-        display: block flex;
-        inset-block-start: 50%;
-        justify-content: center;
-        position: absolute;
-        touch-action: none;
-        translate: -50% -50%;
-        z-index: 3;
+        figcaption {
+          justify-self: end;
+        }
+
+        pre {
+          clip-path: inset(-100vb -100vi -100vb var(--code-comparison-position, 70%));
+        }
       }
     }
   }
@@ -47,8 +62,9 @@ document.adoptedStyleSheets.push(sheet);
 const DRAG_EVENTS = ["pointermove", "pointerup", "pointercancel"];
 
 class CodeComparison extends HTMLElement {
+  #captions;
   #handle;
-  #position = 50;
+  #position = 70;
 
   connectedCallback() {
     if (document.readyState === "loading") {
@@ -79,9 +95,11 @@ class CodeComparison extends HTMLElement {
   }
 
   #init() {
-    const before = this.querySelector('[slot="before"]');
-    const after = this.querySelector('[slot="after"]');
-    if (!before || !after) return;
+    const start = this.querySelector('[slot="start"]');
+    const end = this.querySelector('[slot="end"]');
+    if (!start || !end) return;
+
+    this.#captions = [start, end].map((slot) => slot.querySelector("figcaption")?.innerText.trim());
 
     const divider = document.createElement("div");
 
@@ -92,15 +110,14 @@ class CodeComparison extends HTMLElement {
     this.#handle.ariaOrientation = "vertical";
     this.#handle.ariaValueMin = "0";
     this.#handle.ariaValueMax = "100";
-    this.#handle.ariaValueNow = "50";
     this.#handle.innerHTML =
       '<svg viewBox="0 0 10 14" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.25"/><circle cx="7" cy="3" r="1.25"/><circle cx="3" cy="7" r="1.25"/><circle cx="7" cy="7" r="1.25"/><circle cx="3" cy="11" r="1.25"/><circle cx="7" cy="11" r="1.25"/></svg>';
 
-    divider.append(this.#handle);
-    after.before(divider);
+    end.before(divider, this.#handle);
 
     this.#handle.addEventListener("pointerdown", this);
     this.#handle.addEventListener("keydown", this);
+    this.#setPosition(this.#position);
   }
 
   #onPointerDown(event) {
@@ -110,9 +127,8 @@ class CodeComparison extends HTMLElement {
   }
 
   #onPointerMove(event) {
-    const rect = this.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    this.#setPosition(Math.round((x / rect.width) * 100));
+    const { left, width } = this.getBoundingClientRect();
+    this.#setPosition(Math.round(((event.clientX - left) / width) * 100));
   }
 
   #onPointerUp() {
@@ -148,6 +164,11 @@ class CodeComparison extends HTMLElement {
     this.#position = Math.max(0, Math.min(100, percent));
     this.style.setProperty("--code-comparison-position", `${this.#position}%`);
     this.#handle.ariaValueNow = String(this.#position);
+
+    const [startCaption, endCaption] = this.#captions;
+    if (startCaption && endCaption) {
+      this.#handle.ariaValueText = `${startCaption} ${this.#position}%. ${endCaption} ${100 - this.#position}%.`;
+    }
   }
 }
 

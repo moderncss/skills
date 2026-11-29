@@ -2,13 +2,12 @@
 interface Props {
   id: string;
   label?: string;
-  inline?: boolean;
 }
 
-const { id, label = "Info", inline } = Astro.props;
+const { id, label = "Info" } = Astro.props;
 ---
 
-<span class="info-popover" data-variant={inline ? "inline" : undefined}>
+<span class="info-popover">
   <button
     type="button"
     popovertarget={id}
@@ -29,7 +28,7 @@ const { id, label = "Info", inline } = Astro.props;
       <line x1="12" y1="8" x2="12.01" y2="8"></line>
     </svg>
   </button>
-  <dialog id={id} popover style={`position-anchor: --${id}`}>
+  <dialog id={id} popover aria-label={label} style={`position-anchor: --${id}`}>
     <slot />
   </dialog>
 </span>
