@@ -41,6 +41,7 @@ const createIconButton = (label, pathD) => {
 
 class PromptCycler extends HTMLElement {
   #animationId;
+  #copyClipboard;
   #dots;
   #index = 0;
   #liveRegion;
@@ -95,7 +96,8 @@ class PromptCycler extends HTMLElement {
     this.#liveRegion = document.createElement("p");
     this.#liveRegion.role = "status";
 
-    this.querySelector("copy-clipboard").after(nav);
+    this.#copyClipboard = this.querySelector("copy-clipboard");
+    this.#copyClipboard.after(nav);
     nav.after(this.#liveRegion);
 
     this.#prevBtn.addEventListener("click", this);
@@ -110,6 +112,8 @@ class PromptCycler extends HTMLElement {
     this.#updateDots();
 
     const text = this.#prompts[this.#index];
+
+    this.#copyClipboard.setAttribute("text", text);
 
     if (!matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       this.#textarea.value = text;

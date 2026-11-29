@@ -1,14 +1,6 @@
 @scope (span.info-popover) {
-  :scope {
-    &[data-variant="inline"] {
-      --info-popover-size: 0.8em;
-      --info-popover-position: bottom;
-      --info-popover-margin-block: var(--length-2xs);
-      --info-popover-margin-inline: var(--length-2xs);
-    }
-  }
-
   button {
+    align-items: center;
     background-color: transparent;
     border: none;
     border-radius: 50%;
@@ -16,7 +8,17 @@
     color: var(--color-fg);
     display: inline flex;
     font-size: var(--font-size);
+    justify-content: center;
     padding: 0;
+    position: relative;
+    z-index: 1;
+
+    &::before {
+      block-size: 2.75rem;
+      content: "";
+      inline-size: 2.75rem;
+      position: absolute;
+    }
 
     &:hover,
     &:active {
@@ -26,8 +28,8 @@
   }
 
   svg {
-    block-size: var(--info-popover-size, 1em);
-    inline-size: var(--info-popover-size, 1em);
+    block-size: 1em;
+    inline-size: 1em;
   }
 
   dialog {
@@ -36,8 +38,8 @@
     border-radius: var(--length-2xs);
     box-shadow: var(--shadow-l);
     color: var(--color-fg);
-    font-size: var(--font-size-xs);
-    margin-block: var(--info-popover-margin-block, var(--length-4xs));
+    font-size: var(--font-size-s);
+    margin-block: var(--length-4xs);
     margin-inline: var(--info-popover-margin-inline, var(--length-4xs));
     max-inline-size: 30ch;
     padding-block: var(--length-2xs);

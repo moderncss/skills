@@ -43,6 +43,12 @@
       display: block flex;
       gap: var(--length-3xs);
       place-items: center;
+
+      a {
+        display: block flex;
+        gap: var(--length-3xs);
+        place-items: center;
+      }
     }
 
     &:has(> svg) {
@@ -67,12 +73,6 @@
     &:focus-within {
       color: var(--color-fg);
     }
-  }
-
-  p:has(svg) a {
-    display: block flex;
-    gap: var(--length-3xs);
-    place-items: center;
   }
 
   svg {

@@ -6,4 +6,8 @@
       text-align: center;
     }
   }
+
+  section {
+    margin-block-start: var(--length-2xl);
+  }
 }

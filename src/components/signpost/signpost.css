@@ -44,6 +44,15 @@
       }
     }
 
+    &[href^="#"] {
+      &:hover,
+      &:focus-within {
+        svg {
+          transform: translateY(-4px);
+        }
+      }
+    }
+
     &:active {
       span {
         text-decoration-color: var(--color-accent-strong);

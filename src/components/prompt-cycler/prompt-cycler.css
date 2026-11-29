@@ -19,7 +19,7 @@
     gap: var(--length-2xs);
 
     span {
-      background-color: var(--color-bg-tertiary);
+      background-color: var(--color-fg-muted);
       block-size: var(--length-2xs);
       border-radius: 50%;
       inline-size: var(--length-2xs);

@@ -4,6 +4,8 @@ interface Props {
 }
 
 const { href } = Astro.props;
+
+const arrow = href.startsWith("#") ? "M9 13V5M5 9l4-4 4 4" : "M5 9h8M9 5l4 4-4 4";
 ---
 
 <p class="signpost">
@@ -18,7 +20,7 @@ const { href } = Astro.props;
       stroke-linecap="round"
       stroke-linejoin="round"
     >
-      <path d="M5 9h8M9 5l4 4-4 4"></path>
+      <path d={arrow}></path>
     </svg></a
   >
 </p>

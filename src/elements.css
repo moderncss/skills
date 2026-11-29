@@ -8,7 +8,7 @@
 
 :focus {
   outline: none;
-  scroll-padding-block-end: 8vb;
+  scroll-margin-block-end: 8vb;
 }
 
 :focus-visible {

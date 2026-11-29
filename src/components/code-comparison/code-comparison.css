@@ -2,25 +2,39 @@
   :scope {
     border-radius: var(--length-xs);
     display: block grid;
-    gap: var(--length-2xs);
+    gap: var(--length-s);
 
-    &:not(:hover, :focus) pre {
-      filter: grayscale(1);
+    &:not(:hover, :focus-within) {
+      pre {
+        filter: grayscale(1);
+      }
+    }
+
+    > div {
+      border-inline-start: var(--line-length) solid var(--color-line);
+    }
+
+    > button {
+      block-size: var(--length-xl);
+      inline-size: var(--length-l);
     }
   }
 
-  pre {
-    &:not(:hover, :focus) {
-      filter: none;
+  figure {
+    margin: 0;
+
+    figcaption {
+      align-items: center;
+      display: block flex;
+      font-size: var(--font-size-s);
+      gap: var(--length-2xs);
+      margin-block: 0 var(--length-2xs);
     }
-  }
 
-  div:nth-of-type(2) {
-    border-inline-start: var(--line-length) solid var(--color-line);
-  }
-
-  button {
-    block-size: var(--length-xl);
-    inline-size: var(--length-l);
+    pre {
+      &:not(:hover, :focus) {
+        filter: none;
+      }
+    }
   }
 }
