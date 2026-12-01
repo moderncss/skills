@@ -11,7 +11,7 @@ metadata:
 
 > Opinionated rules for modern CSS, so agents and people write it consistently.
 
-These rules sit on top of the [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill and assume it is installed. It explains what each feature does, when it applies, and how to fall back. It leaves choices open: which color space, whether to scope, when to nest, how to size type. These rules settle them; retrieve its guides for everything else. Where the two disagree, the rule wins.
+These rules sit on top of the [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill and assume it is installed. It explains what each feature does, when it applies, and how to fall back. It leaves choices open: which color space, whether to scope, when to nest, how to size type. These rules settle them. Retrieve its guides for everything else. Where the two disagree, the rule wins.
 
 The [stylelint-config-modern](https://www.npmjs.com/package/stylelint-config-modern) package enforces every rule a linter can. This skill gets agents writing those from the start, and carries the rest.
 
@@ -25,7 +25,7 @@ Browser support policy: the one the user or project states, otherwise Modern Web
 
 - **Rule**: Put every style rule in a `@layer`.
 - **Constraint**: Avoid unlayered element defaults and resets.
-- **Rationale**: An unlayered rule outranks every layer; with everything layered, layer order alone decides conflicts.
+- **Rationale**: An unlayered rule outranks every layer. With everything layered, layer order alone decides conflicts.
 - **References**: [`@layer` on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/@layer).
 - **Example**:
 
@@ -58,7 +58,7 @@ Browser support policy: the one the user or project states, otherwise Modern Web
 
 #### Nesting rules and at-rules (`&`)
 
-- **Rule**: Nest rules and at-rules inside their parent rule; write `&` where the nested selector attaches to the parent (`&:hover`) and omit it for combinators (`b`, not `& b`).
+- **Rule**: Nest rules and at-rules inside their parent rule. Write `&` where the nested selector attaches to the parent (`&:hover`) and omit it for combinators (`b`, not `& b`).
 - **Constraint**: Avoid unnested selectors (e.g. `a {} a:hover {}`).
 - **Rationale**: Keeps a rule's states and queries beside it in one block, and stylelint-config-modern enforces the implicit `&` form.
 - **References**: [`&` nesting selector on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Nesting_selector).
@@ -81,7 +81,7 @@ a {
 #### Ranged queries (`20em < inline-size <= 40em`)
 
 - **Rule**: Use range syntax for size queries (e.g. `@container (20em < inline-size <= 40em)`), with ranges that don't overlap.
-- **Constraint**: Avoid `min-width`/`max-width` and overlapping ranges (e.g. `inline-size <= 20em` alongside `inline-size >= 20em`, which both match at `20em`). Container queries take `inline-size` and `block-size`; media queries have only `width` and `height`.
+- **Constraint**: Avoid `min-width`/`max-width` and overlapping ranges (e.g. `inline-size <= 20em` alongside `inline-size >= 20em`, which both match at `20em`). Container queries take `inline-size` and `block-size`. Media queries have only `width` and `height`.
 - **Rationale**: Each size lands in exactly one condition, so no condition has to override another.
 - **References**: [Media query range syntax on MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries/Using_media_queries#syntax_improvements_in_level_4).
 - **Example**:
@@ -213,7 +213,7 @@ body {
 
 ### Colors
 
-#### Perceptual uniform lightness (`oklch()`)
+#### Perceptually uniform lightness (`oklch()`)
 
 - **Rule**: Use `oklch()` for all colors.
 - **Constraint**: Avoid `hex`, `rgb()`, `hsl()`, named colors and other color formats. `transparent`, `currentcolor` and system colors (e.g. `CanvasText`) stay.
@@ -286,7 +286,7 @@ body {
 When asked to author, refactor, or review CSS:
 
 1. Retrieve the Modern Web Guidance guides for the task. If the skill isn't installed, say so and apply these rules alone.
-2. Identify which rules apply to the task; where several do, apply them all.
+2. Identify which rules apply to the task. Where several do, apply them all.
 3. Read surrounding files and match what the rules don't decide, such as layer and token names.
 4. Write new and changed CSS to the rules, and the guides within them, even where surrounding code breaks a rule. Leave code the task doesn't touch as it is, unless asked to refactor it.
 5. If the project runs Stylelint with stylelint-config-modern, run it on the changed files and fix what it reports before finishing.
