@@ -14,7 +14,7 @@ Many new CSS features landed in browsers over the past few years, including:
 
 These features help us create interfaces that adapt to users' devices and preferences. They replace older patterns like fixed breakpoints, which produce interfaces with seams and brittle code.
 
-Left alone, agents default to the outdated CSS they were trained on. The [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill fixes that at scale.
+Left alone, agents default to the outdated CSS they were trained on. The [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill fixes that.
 
 It still leaves choices open: which colour space, whether to scope, when to nest, how to size type. The rules in this skill make them once, so agents and people write the same CSS.
 
