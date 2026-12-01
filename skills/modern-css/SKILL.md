@@ -11,11 +11,13 @@ metadata:
 
 > Opinionated rules for modern CSS, so agents and people write it consistently.
 
-These rules sit on top of the [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill and assume it is installed. It explains what each feature does, when it applies, and how to fall back. It leaves choices open: which color space, whether to scope, when to nest, how to size type. These rules settle them. Retrieve its guides for everything else. Where the two disagree, the rule wins.
+These rules sit on top of the [Modern Web Guidance](https://developer.chrome.com/docs/modern-web-guidance) skill and assume it is installed. It explains what each feature does, when it applies, and how to fall back.
 
-The [stylelint-config-modern](https://www.npmjs.com/package/stylelint-config-modern) package enforces every rule a linter can. This skill gets agents writing those from the start, and carries the rest.
+It leaves choices open: which color space, whether to scope, when to nest, how to size type. These rules settle them. Where the two disagree, the rule wins.
 
 Browser support policy: the one the user or project states, otherwise Modern Web Guidance's default of [Baseline](https://developer.mozilla.org/en-US/docs/Glossary/Baseline/Compatibility) Widely Available.
+
+The [stylelint-config-modern](https://www.npmjs.com/package/stylelint-config-modern) package enforces every rule a linter can. This skill gets agents writing those from the start, and carries the rest.
 
 ## Rules
 
