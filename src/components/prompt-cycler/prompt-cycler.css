@@ -29,4 +29,13 @@
       }
     }
   }
+
+  textarea {
+    min-block-size: calc(3lh + (var(--length) * 2));
+
+    @media (hover: none) {
+      /* copy-clipboard adds padding for the Copy button. */
+      min-block-size: calc(3lh + (var(--length) * 2) + var(--length-l));
+    }
+  }
 }
