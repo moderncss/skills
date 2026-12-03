@@ -104,6 +104,26 @@ test.describe("prompt cycler", () => {
     await expect(textarea).toHaveValue(initialValue, { timeout: 10_000 });
   });
 
+  test("textarea keeps one size for every prompt at a narrow viewport", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto("/");
+
+    const textarea = page.locator("prompt-cycler").getByRole("textbox");
+    const nextBtn = page.getByRole("button", { name: "Next prompt" });
+
+    // Wait for the initial auto-type to finish
+    await expect(textarea).toHaveValue(/project\.$/, { timeout: 10_000 });
+    const prompt1Box = await textarea.boundingBox();
+
+    // Click next to start typewriter for prompt 2, which wraps onto one more line
+    await nextBtn.click();
+    expect(await textarea.boundingBox()).toEqual(prompt1Box);
+
+    const prompt2 = await page.locator("prompt-cycler copy-clipboard").getAttribute("text");
+    await expect(textarea).toHaveValue(prompt2 ?? "", { timeout: 10_000 });
+    expect(await textarea.boundingBox()).toEqual(prompt1Box);
+  });
+
   test("all prompts are visible in the textarea without JavaScript", async ({ browser }) => {
     const context = await browser.newContext({ javaScriptEnabled: false });
     const page = await context.newPage();
